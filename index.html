@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger Express - Fast Food Délicieux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1998&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+        
+        .promo-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transform: rotate(15deg);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-hamburger text-3xl text-yellow-500 mr-2"></i>
+                <h1 class="text-2xl font-bold text-gray-800">Burger<span class="text-yellow-500">Express</span></h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-800 font-medium hover:text-yellow-500 transition">Accueil</a>
+                <a href="#" class="text-gray-800 font-medium hover:text-yellow-500 transition">Menu</a>
+                <a href="#" class="text-gray-800 font-medium hover:text-yellow-500 transition">Promotions</a>
+                <a href="#" class="text-gray-800 font-medium hover:text-yellow-500 transition">Restaurants</a>
+                <a href="#" class="text-gray-800 font-medium hover:text-yellow-500 transition">Contact</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <button class="p-2 text-gray-800 hover:text-yellow-500 transition">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                </button>
+                <button class="md:hidden p-2 text-gray-800" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <button class="hidden md:block bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-6 rounded-full transition">
+                    Commander
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white py-4 px-4 shadow-lg" id="mobile-menu">
+            <a href="#" class="block py-2 text-gray-800 font-medium hover:text-yellow-500 transition">Accueil</a>
+            <a href="#" class="block py-2 text-gray-800 font-medium hover:text-yellow-500 transition">Menu</a>
+            <a href="#" class="block py-2 text-gray-800 font-medium hover:text-yellow-500 transition">Promotions</a>
+            <a href="#" class="block py-2 text-gray-800 font-medium hover:text-yellow-500 transition">Restaurants</a>
+            <a href="#" class="block py-2 text-gray-800 font-medium hover:text-yellow-500 transition">Contact</a>
+            <button class="w-full mt-2 bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-6 rounded-full transition">
+                Commander
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Les meilleurs burgers de la ville</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Des ingrédients frais, des recettes savoureuses et un service rapide pour satisfaire vos envies de fast-food.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                    Voir le menu
+                </button>
+                <button class="bg-transparent hover:bg-white hover:text-gray-900 border-2 border-white text-white font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                    Commander maintenant
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-lg">
+                    <div class="bg-yellow-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-yellow-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Service Rapide</h3>
+                    <p class="text-gray-600">Préparé en moins de 10 minutes ou c'est gratuit</p>
+                </div>
+                <div class="p-6 rounded-lg">
+                    <div class="bg-yellow-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-leaf text-yellow-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Ingrédients Frais</h3>
+                    <p class="text-gray-600">Produits locaux et de saison pour une qualité optimale</p>
+                </div>
+                <div class="p-6 rounded-lg">
+                    <div class="bg-yellow-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-truck text-yellow-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Livraison Express</h3>
+                    <p class="text-gray-600">Chez vous en moins de 30 minutes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Notre Menu Populaire</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez nos burgers signature préparés avec amour et passion</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg menu-item relative">
+                    <div class="promo-badge">-20%</div>
+                    <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Burger Classique" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Burger Classique</h3>
+                            <span class="text-yellow-500 font-bold text-lg">€8.90</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Pain brioché, steak haché 100% boeuf, cheddar, salade, tomate, oignons, sauce maison</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="text-gray-600 ml-2">4.7</span>
+                            </div>
+                            <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full transition text-sm">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg menu-item">
+                    <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Burger Bacon" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Bacon Deluxe</h3>
+                            <span class="text-yellow-500 font-bold text-lg">€10.50</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Double steak, bacon croustillant, cheddar fumé, oignons caramélisés, sauce barbecue</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="text-gray-600 ml-2">4.9</span>
+                            </div>
+                            <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full transition text-sm">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg menu-item">
+                    <img src="https://images.unsplash.com/photo-1559849484-e953d71ea7a8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Burger Végétarien" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Veggie Supreme</h3>
+                            <span class="text-yellow-500 font-bold text-lg">€9.20</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Steak de légumes grillés, avocat, fromage de chèvre, roquette, tomates séchées, sauce au yaourt</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center text-yellow-500">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="text-gray-600 ml-2">4.2</span>
+                            </div>
+                            <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-full transition text-sm">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-transparent hover:bg-yellow-500 text-yellow-500 hover:text-white border-2 border-yellow-500 font-bold py-3 px-8 rounded-full transition">
+                    Voir tout le menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="py-12 bg-yellow-500 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Offre Spéciale du Mois</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Commandez deux burgers et obtenez une portion de frites et une boisson offertes !</p>
+            <div class="pulse-animation inline-block">
+                <button class="bg-white hover:bg-gray-100 text-yellow-500 font-bold py-3 px-8 rounded-full transition transform hover:scale-105">
+                    Profiter de l'offre
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Ce que disent nos clients</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez les avis de nos clients satisfaits</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center text-yellow-500 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm">Il y a 2 jours</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Les meilleurs burgers que j'ai jamais mangés ! Les ingrédients sont frais et le service est ultra rapide. Je recommande vivement le Bacon Deluxe."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Jean D." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Jean D.</h4>
+                            <p class="text-gray-500 text-sm">Client régulier</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center text-yellow-500 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm">Il y a 1 semaine</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">"En tant que végétarienne, j'apprécie vraiment l'option Veggie Supreme. C'est délicieux et satisfaisant. Les frites sont aussi exceptionnelles !"</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sophie L." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Sophie L.</h4>
+                            <p class="text-gray-500 text-sm">Nouvelle cliente</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="flex items-center text-yellow-500 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm">Il y a 3 jours</span>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Livraison toujours à l'heure et nourriture encore chaude à l'arrivée. Le burger classique est mon préféré, avec la sauce secrète qui fait toute la différence."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Thomas M." class="w-10 h-10 rounded-full mr-3">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Thomas M.</h4>
+                            <p class="text-gray-500 text-sm">Client depuis 2 ans</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Restez informés</h2>
+                <p class="text-gray-300 mb-8">Abonnez-vous à notre newsletter pour recevoir nos offres spéciales, nouveautés et promotions exclusives.</p>
+                
+                <form class="flex flex-col md:flex-row gap-4 max-w-xl mx-auto">
+                    <input type="email" placeholder="Votre email" class="flex-grow px-4 py-3 rounded-full text-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                    <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-6 rounded-full transition">
+                        S'abonner
+                    </button>
+                </form>
+                
+                <p class="text-gray-400 text-sm mt-4">Nous ne partagerons jamais votre email. Désabonnez-vous à tout moment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-hamburger text-3xl text-yellow-500 mr-2"></i>
+                        <h3 class="text-2xl font-bold">Burger<span class="text-yellow-500">Express</span></h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">Des burgers savoureux préparés avec des ingrédients frais et locaux pour votre plus grand plaisir.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-yellow-500 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-500 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-500 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-yellow-500 transition"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-500 transition">Accueil</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-500 transition">Notre menu</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-500 transition">Promotions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-500 transition">À propos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-yellow-500 transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Heures d'ouverture</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex justify-between"><span>Lundi - Vendredi</span> <span>11h - 22h</span></li>
+                        <li class="flex justify-between"><span>Samedi</span> <span>11h - 23h</span></li>
+                        <li class="flex justify-between"><span>Dimanche</span> <span>11h - 21h</span></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-yellow-500"></i> 123 Rue du Burger, Paris</li>
+                        <li class="flex items-center"><i class="fas fa-phone-alt mr-2 text-yellow-500"></i> +33 1 23 45 67 89</li>
+                        <li class="flex items-center"><i class="fas fa-envelope mr-2 text-yellow-500"></i> contact@burgerexpress.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 BurgerExpress. Tous droits réservés.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-yellow-500 transition text-sm">Mentions légales</a>
+                    <a href="#" class="text-gray-400 hover:text-yellow-500 transition text-sm">Politique de confidentialité</a>
+                    <a href="#" class="text-gray-400 hover:text-yellow-500 transition text-sm">Conditions générales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button class="bg-yellow-500 hover:bg-yellow-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition transform hover:scale-110">
+            <i class="fas fa-shopping-cart text-xl"></i>
+        </button>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Simple cart counter
+        let cartCount = 0;
+        const cartButtons = document.querySelectorAll('button:contains("Ajouter au panier")');
+        
+        cartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                cartCount++;
+                const cartBadge = document.createElement('span');
+                cartBadge.className = 'absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center';
+                cartBadge.textContent = cartCount;
+                
+                const cartIcon = document.querySelector('.fa-shopping-cart').parentNode;
+                cartIcon.appendChild(cartBadge);
+                
+                // Show confirmation
+                alert('Article ajouté au panier !');
+            });
+        });
+        
+        // Form submission
+        const newsletterForm = document.querySelector('form');
+        if(newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = newsletterForm.querySelector('input[type="email"]');
+                if(emailInput.value) {
+                    alert(`Merci pour votre inscription avec l'email: ${emailInput.value}`);
+                    emailInput.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
